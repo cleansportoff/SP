@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Чистый спорт | Антидопинговое воспитание через мультипликацию</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f0f4f8;
+            color: #1a2a4a;
+            line-height: 1.5;
+        }
+
+        @import url('https://fonts.googleapis.com/css2?family=Teko:wght@500;600;700&display=swap');
+
+        .header {
+            background: #0a1a3a;
+            color: white;
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 3px solid #00b4d8;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+        }
+
+        .logo {
+            font-family: 'Teko', sans-serif;
+            font-size: 3.2rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            background: linear-gradient(135deg, #fff, #00b4d8);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            line-height: 1.2;
+        }
+
+        .logo span {
+            color: #00b4d8;
+            background: none;
+            -webkit-background-clip: unset;
+            background-clip: unset;
+        }
+
+        .burger {
+            font-size: 2.2rem;
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+            padding: 8px 16px;
+            border-radius: 12px;
+            transition: 0.2s;
+            font-weight: bold;
+            line-height: 1;
+        }
+
+        .burger:hover {
+            background: rgba(255,255,255,0.1);
+        }
+
+        .mobile-menu {
+            display: none;
+            flex-direction: column;
+            background: #0a1a3a;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            margin-top: 20px;
+            padding: 15px 0;
+            width: 100%;
+            border-radius: 20px;
+        }
+
+        .mobile-menu a {
+            color: white;
+            text-decoration: none;
+            padding: 12px 20px;
+            font-weight: 600;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            text-align: center;
+            font-size: 1rem;
+        }
+
+        .mobile-menu a:last-child {
+            border-bottom: none;
+        }
+
+        .mobile-menu a:hover {
+            background: #00b4d8;
+            color: #0a1a3a;
+        }
+
+        .mobile-menu.show {
+            display: flex;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #0a1a3a, #1e3a6f);
+            color: white;
+            padding: 70px 0;
+        }
+
+        .hero-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .hero-text {
+            flex: 1;
+        }
+
+        .hero-text h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero-text p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 25px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 600;
+            background: #00b4d8;
+            color: #0a1a3a;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: #0096b8;
+            transform: translateY(-2px);
+        }
+
+        .hero-stats {
+            flex: 1;
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .stat {
+            text-align: center;
+            background: rgba(255,255,255,0.1);
+            padding: 20px;
+            border-radius: 20px;
+            min-width: 120px;
+        }
+
+        .stat-number {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: #00b4d8;
+        }
+
+        .section {
+            padding: 60px 0;
+        }
+
+        .section-alt {
+            background: white;
+        }
+
+        .section-gray {
+            background: #e8edf5;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            text-align: center;
+            margin-bottom: 15px;
+            color: #0a1a3a;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #4a5a7a;
+            margin-bottom: 45px;
+            font-size: 1.1rem;
+        }
+
+        .features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+        }
+
+        .feature {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            flex: 1;
+            min-width: 200px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .result-card {
+            background: #0a1a3a;
+            color: white;
+            padding: 45px;
+            border-radius: 30px;
+            text-align: center;
+            margin: 40px 0;
+        }
+
+        .result-number {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: #00b4d8;
+        }
+
+        .video-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+            justify-content: center;
+        }
+
+        .video-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            width: 300px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .video-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .video-thumb {
+            background: #1e3a6f;
+            height: 160px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: white;
+        }
+
+        .video-info {
+            padding: 15px;
+        }
+
+        .video-info h4 {
+            margin-bottom: 8px;
+            color: #0a1a3a;
+            font-size: 0.95rem;
+        }
+
+        .form-container {
+            max-width: 550px;
+            margin: 0 auto;
+            background: white;
+            padding: 35px;
+            border-radius: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 500;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 12px;
+            font-size: 1rem;
+        }
+
+        .footer {
+            background: #0a1a3a;
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            position: relative;
+            width: 90%;
+            max-width: 900px;
+        }
+
+        .modal-content iframe {
+            width: 100%;
+            aspect-ratio: 16/9;
+            border: none;
+            border-radius: 12px;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: -40px;
+            right: 0;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+        }
+
+        .intensive-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+        }
+        .week-card {
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            width: 260px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+        .week-card h3 {
+            color: #0a1a3a;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #00b4d8;
+            display: inline-block;
+        }
+
+        @media (max-width: 768px) {
+            .hero-text h1 { font-size: 1.8rem; }
+            .logo { font-size: 2.4rem; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+<header class="header">
+    <div class="container">
+        <div class="nav">
+            <div class="logo">ЧИСТЫЙ <span>СПОРТ</span></div>
+            <button class="burger" id="burgerBtn">☰</button>
+        </div>
+        <div class="mobile-menu" id="mobileMenu">
+            <a href="#about">О программе</a>
+            <a href="#videos">Мультфильмы</a>
+            <a href="#intensive">Интенсив</a>
+            <a href="#guide">Гайд</a>
+            <a href="#cabinet">Личный кабинет</a>
+            <a href="#form">Запись</a>
+        </div>
+    </div>
+</header>
+
+<main>
+    <section class="hero">
+        <div class="container">
+            <div class="hero-grid">
+                <div class="hero-text">
+                    <h1>Антидопинговое воспитание через мультипликацию</h1>
+                    <p>Первая в России программа для юных спортсменов. Короткие мультфильмы, тесты, сертификаты — готовое решение для школ.</p>
+                    <a href="#form" class="btn">Получить доступ школе</a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat"><div class="stat-number">+55%</div><div>рост знаний</div></div>
+                    <div class="stat"><div class="stat-number">13</div><div>мультфильмов</div></div>
+                    <div class="stat"><div class="stat-number">4ч</div><div>интенсив для тренеров</div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="section">
+        <div class="container">
+            <h2 class="section-title">Почему мультфильмы, а не лекции?</h2>
+            <p class="section-subtitle">Дети 8–12 лет воспринимают 90% информации визуально. Наш формат превращает сложные правила WADA в понятные истории.</p>
+            <div class="features">
+                <div class="feature"><div class="feature-icon">🎯</div><h3>Доступно детям</h3><p>Короткие серии по 1 минуте не перегружают внимание.</p></div>
+                <div class="feature"><div class="feature-icon">📋</div><h3>По правилам WADA</h3><p>Все материалы соответствуют актуальному кодексу.</p></div>
+                <div class="feature"><div class="feature-icon">📊</div><h3>Доказанная эффективность</h3><p>Эксперимент показал рост знаний на 55%.</p></div>
+            </div>
+            <div class="result-card">
+                <div class="result-number">+55%</div>
+                <h3>Рост антидопинговых знаний</h3>
+                <p>Средний балл увеличился с 3,2 до 8,1 по 10-балльной шкале</p>
+                <p style="margin-top: 15px;">✅ Педагогический эксперимент проведен в спортшколе</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="videos" class="section section-alt">
+        <div class="container">
+            <h2 class="section-title">Обучающие мультфильмы</h2>
+            <p class="section-subtitle">Вводное видео → 11 антидопинговых правил WADA → Завершающее видео</p>
+            <div class="video-grid" id="videoGrid"></div>
+        </div>
+    </section>
+
+    <section id="intensive" class="section section-gray">
+        <div class="container">
+            <h2 class="section-title">Интенсив для тренеров</h2>
+            <p class="section-subtitle">4 часа: от метаболизма до антидопинга. Готовый курс для повышения квалификации.</p>
+            <div class="intensive-grid">
+                <div class="week-card"><h3>Час 1</h3><p>Метаболическая база: биохимия, ЖКТ, гормоны, энергообеспечение, пищевой статус.</p></div>
+                <div class="week-card"><h3>Час 2</h3><p>Макро- и микронутриенты: белки, жиры, углеводы, витамины, микробиом.</p></div>
+                <div class="week-card"><h3>Час 3</h3><p>Спортивная нутрициология: набор массы, жиросжигание, БАДы, гидратация.</p></div>
+                <div class="week-card"><h3>Час 4</h3><p>Клиническая диетология и психология: лечебные столы, РПП, анализы, антидопинг.</p></div>
+            </div>
+            <div style="text-align: center; margin-top: 30px;">
+                <a href="#form" class="btn">Записаться на интенсив</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="guide" class="section">
+        <div class="container">
+            <div class="form-container" style="text-align: center;">
+                <div style="font-size: 2.5rem;">📖</div>
+                <h3>«Антидопинговый минимум»</h3>
+                <p>Бесплатный гайд для родителей, тренеров и юных спортсменов. Как проверять БАДы и лекарства, 11 правил WADA, чек-листы.</p>
+                <a href="ГАЙД АНТИДОПИНГ.docx" class="btn" style="margin-top: 20px; display: inline-block;">Скачать гайд (DOCX)</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="cabinet" class="section section-gray">
+        <div class="container">
+            <div class="form-container" style="text-align: center;">
+                <div style="font-size: 2.5rem;">🔐</div>
+                <h3>Личный кабинет</h3>
+                <p>Доступ к вашим сертификатам, прогрессу просмотра мультфильмов и истории тестов.</p>
+                <button class="btn" onclick="alert('Функция в разработке. Скоро вы сможете войти в личный кабинет!')">Войти / Зарегистрироваться</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- РАБОЧАЯ ФОРМА С ОТПРАВКОЙ НА ПОЧТУ -->
+    <section id="form" class="section section-alt">
+        <div class="container">
+            <h2 class="section-title">Подключить школу или секцию</h2>
+            <p class="section-subtitle">Получите бесплатный 14-дневный доступ ко всем мультфильмам и гайду для тренера</p>
+            <div class="form-container">
+                <form action="https://formsubmit.co/anastasiaburtseva@mail.ru" method="POST">
+                    <input type="hidden" name="_subject" value="Новая заявка с сайта Чистый спорт">
+                    <input type="hidden" name="_captcha" value="false">
+                    <div class="form-group"><label>Ваше имя *</label><input type="text" name="Имя" placeholder="Иван Иванов" required></div>
+                    <div class="form-group"><label>Кто вы? *</label><select name="Роль" required><option>Тренер</option><option>Родитель</option><option>Руководитель спортшколы</option></select></div>
+                    <div class="form-group"><label>Email *</label><input type="email" name="Email" placeholder="ivan@example.com" required></div>
+                    <div class="form-group"><label>Телефон</label><input type="tel" name="Телефон" placeholder="+7 999 123-45-67"></div>
+                    <div class="form-group"><label>Название учреждения</label><input type="text" name="Учреждение" placeholder="ДЮСШ №1"></div>
+                    <button type="submit" class="btn" style="width: 100%; background: #00b4d8;">Отправить заявку</button>
+                </form>
+                <p style="font-size: 0.8rem; margin-top: 15px; text-align: center;">Нажимая на кнопку, вы соглашаетесь на обработку данных</p>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="footer">
+    <div class="container">
+        <div class="logo" style="margin-bottom: 15px; font-size: 1.8rem;">ЧИСТЫЙ <span>СПОРТ</span></div>
+        <p>Антидопинговое воспитание через мультипликацию</p>
+        <p style="margin-top: 20px; opacity: 0.7;">© 2026 Чистый спорт. Проект платформы «Россия — страна возможностей»</p>
+    </div>
+</footer>
+
+<div id="videoModal" class="modal">
+    <div class="modal-content">
+        <span class="close-modal">&times;</span>
+        <iframe id="videoFrame" src="" frameborder="0" allowfullscreen></iframe>
+    </div>
+</div>
+
+<script>
+    const burger = document.getElementById('burgerBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    burger.addEventListener('click', () => {
+        mobileMenu.classList.toggle('show');
+    });
+
+    document.querySelectorAll('.mobile-menu a').forEach(link => {
+        link.addEventListener('click', () => {
+            mobileMenu.classList.remove('show');
+        });
+    });
+
+    const videos = [
+        { title: "Вводное видео: Что такое чистый спорт?", desc: "Знакомство с проектом", url: "https://www.youtube.com/embed/scU_0mZbnnc?autoplay=1" },
+        { title: "Правило 1: Наличие запрещённого вещества в пробе", desc: "Положительный тест", url: "https://www.youtube.com/embed/N_bBvvE13-4?autoplay=1" },
+        { title: "Правило 2: Использование или попытка использования", desc: "Запрещённое вещество или метод", url: "https://www.youtube.com/embed/0agJwcRXa2I?autoplay=1" },
+        { title: "Правило 3: Уклонение, отказ или провал сдачи пробы", desc: "Неявка или отказ", url: "https://www.youtube.com/embed/9PvoroJe7pc?autoplay=1" },
+        { title: "Правило 4: Нарушение местонахождения", desc: "Ошибки в локации спортсмена", url: "https://www.youtube.com/embed/43AUANXpZPw?autoplay=1" },
+        { title: "Правило 5: Фальсификация допинг-контроля", desc: "Вмешательство в процесс", url: "https://www.youtube.com/embed/TO_j1V6Zaw4?autoplay=1" },
+        { title: "Правило 6: Обладание запрещённой субстанцией", desc: "Наличие при себе", url: "https://www.youtube.com/embed/_zb0REs6Dzg?autoplay=1" },
+        { title: "Правило 7: Торговля запрещёнными веществами", desc: "Распространение", url: "https://www.youtube.com/embed/bsxuie1CQBg?autoplay=1" },
+        { title: "Правило 8: Введение запрещённого вещества спортсмену", desc: "Дать или попытаться дать", url: "https://www.youtube.com/embed/YEXpwsLXu2k?autoplay=1" },
+        { title: "Правило 9: Соучастие в нарушении", desc: "Помощь в сокрытии", url: "https://www.youtube.com/embed/Kg58BlvDK9A?autoplay=1" },
+        { title: "Правило 10: Запрещённый союз", desc: "Работа с дисквалифицированными", url: "https://www.youtube.com/embed/XI70PCEDUbU?autoplay=1" },
+        { title: "Правило 11: Воспрепятствование или месть", desc: "Действия против сообщивших", url: "https://www.youtube.com/embed/scU_0mZbnnc?autoplay=1" },
+        { title: "Завершающее видео: Чистый спорт — наша цель", desc: "Итоги и мотивация", url: "https://www.youtube.com/embed/XI70PCEDUbU?autoplay=1" }
+    ];
+
+    const grid = document.getElementById('videoGrid');
+    if (grid) {
+        videos.forEach(video => {
+            const card = document.createElement('div');
+            card.className = 'video-card';
+            card.innerHTML = `
+                <div class="video-thumb">🎬</div>
+                <div class="video-info">
+                    <h4>${video.title}</h4>
+                    <p>${video.desc}</p>
+                </div>
+            `;
+            card.onclick = () => openVideo(video.url);
+            grid.appendChild(card);
+        });
+    }
+
+    const modal = document.getElementById('videoModal');
+    const videoFrame = document.getElementById('videoFrame');
+    const closeModal = document.querySelector('.close-modal');
+
+    function openVideo(url) {
+        if (videoFrame) videoFrame.src = url;
+        if (modal) modal.style.display = 'flex';
+    }
+
+    if (closeModal) {
+        closeModal.onclick = () => {
+            if (modal) modal.style.display = 'none';
+            if (videoFrame) videoFrame.src = '';
+        };
+    }
+
+    window.onclick = (e) => {
+        if (e.target === modal) {
+            if (modal) modal.style.display = 'none';
+            if (videoFrame) videoFrame.src = '';
+        }
+    };
+</script>
+</body>
+</html>
